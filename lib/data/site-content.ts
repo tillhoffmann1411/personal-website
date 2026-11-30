@@ -114,6 +114,16 @@ export const siteContent = {
         stack: ['AWS Transcribe', 'Kinesis', 'Lambda', 'DynamoDB', 'React', 'Serverless'],
       },
       {
+        title: 'Prozessautomatisierung im Travel Tech',
+        sector: 'Reisebranche',
+        period: 'seit 2026',
+        role: 'Freelance-Entwickler',
+        summary:
+          'Flugänderungen werden automatisch aus eingehenden E-Mails erkannt und im CRM gepflegt, statt von Hand nachgetragen. Dazu Benchmarking von Such- und Optimierungsalgorithmen für Flug- und Hotelkombinationen.',
+        metrics: [],
+        stack: ['React', 'Node.js', 'MongoDB', 'Gmail API', 'Pipedrive'],
+      },
+      {
         title: 'Automatisierte Kursplanung',
         sector: 'Bildung & Kursbetrieb',
         period: '2024',
