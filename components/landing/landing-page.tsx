@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { siteContent } from '@/lib/data/site-content';
+import { getAvailability, siteContent } from '@/lib/data/site-content';
 import { projects } from '@/lib/data/projects';
 import TerminalChatBubble from '@/components/mrrobot/terminal-chat-bubble';
 import { ModeToggle } from '@/components/mode-toggle';
@@ -21,6 +21,7 @@ const mobileNavLinkClass = `shrink-0 ${navLinkClass}`;
 
 export default function LandingPage() {
   const { linkedIn, contact, profileImage } = siteContent;
+  const availability = getAvailability();
 
   return (
     <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
@@ -82,7 +83,7 @@ export default function LandingPage() {
               <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
                 <span className="inline-flex items-center gap-2 border border-brand-600 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-brand-700 dark:border-brand-600/70 dark:text-brand-300">
                   <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-brand-500" />
-                  {siteContent.availability}
+                  {availability.badge}
                 </span>
                 <span className="text-sm text-zinc-500 dark:text-zinc-400">{siteContent.location}</span>
               </div>
@@ -113,7 +114,7 @@ export default function LandingPage() {
           <Services
             intro={siteContent.services.intro}
             items={siteContent.services.items}
-            cta={siteContent.services.cta}
+            cta={availability.cta}
             email={contact.email}
           />
         </section>

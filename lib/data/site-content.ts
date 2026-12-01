@@ -8,7 +8,6 @@ export const siteContent = {
     'Ich helfe kleinen und mittelständischen Unternehmen, ihre digitale Welt ins KI-Zeitalter zu bringen: von den Prozessen über Daten und Schnittstellen bis zur fertigen Software.',
   location: 'Köln, Deutschland',
   role: 'KI-Transformation & Softwareentwicklung für KMU',
-  availability: 'Neue Projekte ab Januar 2027',
 
   linkedIn: {
     name: 'LinkedIn',
@@ -47,7 +46,6 @@ export const siteContent = {
         ],
       },
     ],
-    cta: 'Ab Januar 2027 habe ich wieder Kapazität für neue Projekte. Erzählen Sie mir, wo es in Ihrem Unternehmen hakt. Ein erstes Gespräch ist unverbindlich.',
   },
 
   education: [
@@ -159,6 +157,24 @@ export const siteContent = {
     vatId: 'DE366760507',
   },
 } as const;
+
+// Verfügbarkeit: bis Ende 2026 "ab Januar", danach automatisch "verfügbar".
+// Die Seite wird stündlich neu generiert (revalidate in app/page.tsx), daher
+// wechselt der Text am 1. Januar ohne neues Deployment.
+const AVAILABLE_FROM = new Date('2027-01-01T00:00:00+01:00');
+
+export function getAvailability(now: Date = new Date()) {
+  if (now >= AVAILABLE_FROM) {
+    return {
+      badge: 'Verfügbar für neue Projekte',
+      cta: 'Ich habe Kapazität für neue Projekte. Erzählen Sie mir, wo es in Ihrem Unternehmen hakt. Ein erstes Gespräch ist unverbindlich.',
+    };
+  }
+  return {
+    badge: 'Neue Projekte ab Januar 2027',
+    cta: 'Ab Januar 2027 habe ich wieder Kapazität für neue Projekte. Erzählen Sie mir, wo es in Ihrem Unternehmen hakt. Ein erstes Gespräch ist unverbindlich.',
+  };
+}
 
 export type SectionId = keyof typeof siteContent.sections;
 

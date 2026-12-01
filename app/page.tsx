@@ -1,6 +1,9 @@
 import LandingPage from '@/components/landing/landing-page';
 import { siteContent, siteUrl } from '@/lib/data/site-content';
 
+// Stündlich neu generieren, damit datumsabhängige Inhalte (Verfügbarkeit, Jahr) aktuell bleiben.
+export const revalidate = 3600;
+
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',

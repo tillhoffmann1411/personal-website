@@ -1,9 +1,10 @@
 import { ImageResponse } from 'next/og';
-import { siteContent } from '@/lib/data/site-content';
+import { getAvailability, siteContent } from '@/lib/data/site-content';
 
 export const alt = 'Till Hoffmann: KI-Transformation & Softwareentwicklung für KMU in Köln';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
+export const revalidate = 3600;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -22,7 +23,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', fontSize: 26, letterSpacing: 6, color: '#4fb84c' }}>
-          {siteContent.availability.toUpperCase()}
+          {getAvailability().badge.toUpperCase()}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
